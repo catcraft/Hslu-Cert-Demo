@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - HSLU Zertifikat System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <img src="/static/logo.png" alt="HSLU Logo" class="logo">
+                <h1>Admin Dashboard</h1>
+            </div>
+            <a href="{{ url_for('admin_logout') }}" class="btn">Logout</a>
+        </div>
+
+        <div class="actions">
+            <a href="{{ url_for('admin_cert_new') }}" class="btn">Neues Zertifikat erstellen</a>
+        </div>
+
+        <h2>Alle Zertifikate</h2>
+        
+        {% if certs %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Typ</th>
+                    <th>Bereich</th>
+                    <th>Status</th>
+                    <th>Abschluss</th>
+                    <th>Abschlussdatum</th>
+                    <th>Aktionen</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cert_id, cert in certs.items() %}
+                <tr>
+                    <td>{{ cert_id[:8] }}...</td>
+                    <td>{{ cert.Name }}</td>
+                    <td>{{ cert.Type }}</td>
+                    <td>{{ cert.Bereich }}</td>
+                    <td><span class="status {{ cert.Status.lower().replace(' ', '-') }}">{{ cert.Status }}</span></td>
+                    <td>{{ cert.Abschluss }}</td>
+                    <td>{{ cert.Abschlussdatum }}</td>
+                    <td>
+                        <div class="cert-actions">
+                            <a href="{{ url_for('admin_cert_view', cert_id=cert_id) }}" class="btn">Bearbeiten</a>
+                            <a href="{{ url_for('admin_cert_preview', cert_id=cert_id) }}" class="btn" target="_blank">Vorschau</a>
+                            <a href="{{ url_for('admin_cert_qr', cert_id=cert_id) }}" class="btn" target="_blank">QR Code</a>
+                            <form method="POST" action="{{ url_for('admin_cert_delete', cert_id=cert_id) }}" style="display: inline;" onsubmit="return confirm('Sind Sie sicher, dass Sie dieses Zertifikat löschen möchten?')">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                <button type="submit" class="btn danger">Löschen</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>Keine Zertifikate vorhanden. <a href="{{ url_for('admin_cert_new') }}">Erstellen Sie ein Zertifikat</a>.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

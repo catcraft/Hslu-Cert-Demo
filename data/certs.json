@@ -1,0 +1,86 @@
+{
+  "MWqfQqsQHb0nlYAmGAc9NR0bc4x8LLgO": {
+    "Acsesstoken": "X1f4gxinngLpC2oD9Fv19tr6AzjFu9rosba4fMm2KGchK38sZtF5q0WRMHtHT0pH",
+    "Status": "valid",
+    "Abschlussdatum": "2000-01-01",
+    "Passwort": "2ff5f85f1045c9d4075ba586dadbcf88afb17292a93a47fee62a0c19ebd77a23:b5a58f6791bab9e1f47d898c6c0920ef",
+    "Name": "Max Mustermann",
+    "Abschluss": "Musterrichtung",
+    "Type": "CAS",
+    "Geburtsdatum": "2000-01-01",
+    "Von": "Musterort",
+    "Bereich": "Informatik"
+  },
+  "FuJc28ipoiAFMqasGHnP8smN599rl7av": {
+    "Acsesstoken": "c6wjMtQXBR4Q8gh3uzbpSF2ITFfaEbiQJzfwTHpLZk7tEsMQD5wwCRdICQ6HBdLE",
+    "Status": "Hold",
+    "Abschlussdatum": "2000-01-01",
+    "Passwort": "a8c1f585230fe985f393934bacfe6649d5d6b0fccd26492ca9a16f824c57720a:613ee5979884c11e1b4e96b4f387dda8",
+    "Name": "Max Mustermann",
+    "Abschluss": "Musterrichtung",
+    "Type": "CAS",
+    "Geburtsdatum": "2000-01-01",
+    "Von": "Musterort",
+    "Bereich": "Informatik"
+  },
+  "b2Tqv9UbOVIM4GeOaqJ9rjMkPLbAbrvH": {
+    "Acsesstoken": "DIbpd56qH34Iluk7m3ySZj9Dqbc7vYSMA5nBWokk2qimlQFkPaNyfRkYDenBVwpb",
+    "Status": "expired",
+    "Abschlussdatum": "2000-01-01",
+    "Passwort": "019f5e398042f995ed3e46f65af631895e2fafde5d07f45363aa9364658049e6:b2273b6823e10c90fdb22062e4d67c74",
+    "Name": "Max Mustermann",
+    "Abschluss": "Musterrichtung",
+    "Type": "CAS",
+    "Geburtsdatum": "2000-01-01",
+    "Von": "Musterort",
+    "Bereich": "Informatik"
+  },
+  "TRohMWdtr2gXKmES2QvwJOWgtSB8hHeC": {
+    "Acsesstoken": "ReN9fmgoEkFNeDL1oFzJOMFzgvXAzHiLbrlZej4tX1vg3jOK1HbRZtJxIxYApQwT",
+    "Status": "In Progress",
+    "Abschlussdatum": "2000-01-01",
+    "Passwort": "4db82c7bc8b1bfc8e3fac9bd2fc4f98d3dfb36589219fa4dac0de2b9317bb70b:fe8dc0de5e8864ceed837072d638726d",
+    "Name": "Max Mustermann",
+    "Abschluss": "Musterrichtung",
+    "Type": "CAS",
+    "Geburtsdatum": "2000-01-01",
+    "Von": "Musterort",
+    "Bereich": "Informatik"
+  },
+  "fJKIEY33UQxPhqz2LTU0hwYaJTyUouOK": {
+    "Acsesstoken": "cwnI8sZrfM4t8lI3L9AxCaUXFHxESI7ZTOky4qlqVMYQR0bkSIFRDzCgTf3rK7ve",
+    "Status": "valid",
+    "Abschlussdatum": "2000-01-01",
+    "Passwort": "4da97c1e177cf61313fddb68af7f28838f577b79dc013a9940f66422e6122b70:eb92093285843fe4deaf0050069164f6",
+    "Name": "Max Mustermann",
+    "Abschluss": "Musterrichtung",
+    "Type": "DAS",
+    "Geburtsdatum": "2000-01-01",
+    "Von": "Musterort",
+    "Bereich": "Informatik"
+  },
+  "WBIRlFzzAHsxH3TPuZhqsrc69SHgqp11": {
+    "Acsesstoken": "ypr2lg6ZZ4tGuAuDvhk3TI7czRvVhaxlIzAmTnSsM6N9eoUpAzEDhCPQ2m8Jo8m9",
+    "Status": "valid",
+    "Abschlussdatum": "2000-01-01",
+    "Passwort": "7f7c6e75f357f38ad47fe16e360d62d21e5a9616c4f497ca98f8a068118295ea:df741b16c42e7ae46a6566682f30d81b",
+    "Name": "Max Mustermann",
+    "Abschluss": "Musterrichtung",
+    "Type": "MAS",
+    "Geburtsdatum": "2000-01-01",
+    "Von": "Musterort",
+    "Bereich": "Informatik"
+  },
+  "ZLiSfL6Lga7jwPCh2m1bRS35VCVci6Cd": {
+    "Acsesstoken": "ExydT6AyvIEcc87Hy8FG2U89sM8rCeV6ZCodqI3NeDwBpdBwjYClh6dRNl6lDTWR",
+    "Status": "revoked",
+    "Abschlussdatum": "2000-01-01",
+    "Passwort": "18c08fd111daac72af58cafcad21bf6db6f61968cf464e7da355e5dd1a0a0464:64737f0de1e1bc26d8d8a78877ae3dd6",
+    "Name": "Max Mustermann",
+    "Abschluss": "Musterrichtung",
+    "Type": "CAS",
+    "Geburtsdatum": "2000-01-01",
+    "Von": "Musterort",
+    "Bereich": "Informatik"
+  }
+}

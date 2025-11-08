@@ -1,0 +1,7 @@
+Flask
+Flask-WTF
+qrcode
+Pillow
+SQLAlchemy
+PyMySQL
+cryptography

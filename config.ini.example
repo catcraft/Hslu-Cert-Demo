@@ -1,0 +1,34 @@
+[database]
+host = localhost
+port = 3306
+name = certmanager
+user = certmanager_user
+password = your_database_password_here
+
+[database_docker]
+host = mysql
+port = 3306
+name = certmanager
+user = certmanager_user
+password = certmanager_pass_2024
+
+[app]
+secret_key = your_secret_key_here_64_characters_long_random_string_example
+website_url_local = https://example.com/
+website_url_docker = http://localhost:5000/
+debug = false
+host = 0.0.0.0
+port = 5000
+session_timeout = 3600
+
+[admin]
+default_username = admin
+default_password = Init1234!
+
+[security]
+# Length of generated certificate IDs
+cert_id_length = 32
+# Length of generated access tokens
+access_token_length = 64
+# Length of generated passwords
+password_length = 6

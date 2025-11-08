@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zertifikat - HSLU</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+    <style>
+        /* Page-specific overrides */
+        .cert-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .cert-header {
+            padding: 24px 20px 16px 20px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+        
+        .cert-content {
+            padding: 32px 20px;
+        }
+        
+        .cert-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--primary-grey);
+        }
+        
+        .cert-item:last-child {
+            border-bottom: none;
+        }
+        
+        .cert-footer {
+            background: var(--white);
+            border-top: 1px solid var(--primary-grey);
+            padding: 24px 20px;
+        }
+        
+        .footer-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .footer-demo {
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 400;
+        }
+        
+        .footer-details {
+            color: var(--primary-blue);
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 500;
+            text-decoration: none;
+        }
+        
+        .footer-details:hover {
+            color: var(--text-primary);
+        }
+        
+        .password-form {
+            display: none;
+            margin-top: 16px;
+        }
+        
+        .password-form.show {
+            display: block;
+        }
+        
+        @media (min-width: 768px) {
+            .cert-header {
+                padding: 32px 40px 24px 40px;
+            }
+            .cert-content {
+                padding: 40px;
+            }
+            .cert-footer {
+                padding: 40px;
+            }
+            .cert-item {
+                padding: 20px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cert-container container">
+        <div class="cert-header">
+            <img src="/static/logo.png" alt="HSLU" class="logo">
+        </div>
+        
+        <div class="cert-content">
+            <h1>{{ cert.Name }}</h1>
+            
+            <div class="cert-item">
+                <span class="label">Status</span>
+                <span class="status {{ cert.Status.lower().replace(' ', '-') }}">{{ cert.Status | german_status }}</span>
+            </div>
+            
+            <div class="cert-item">
+                <span class="label">Typ</span>
+                <span class="value">{{ cert.Type }}</span>
+            </div>
+            
+            <div class="cert-item">
+                <span class="label">Bereich</span>
+                <span class="value">{{ cert.Bereich }}</span>
+            </div>
+            
+            <div class="cert-item">
+                <span class="label">Abschluss</span>
+                <span class="value">{{ cert.Abschluss }}</span>
+            </div>
+            
+            {% if show_details %}
+            <div class="cert-item">
+                <span class="label">Abschlussdatum</span>
+                <span class="value">{{ cert.Abschlussdatum }}</span>
+            </div>
+            
+            <div class="cert-item">
+                <span class="label">Geburtsdatum</span>
+                <span class="value">{{ cert.Geburtsdatum }}</span>
+            </div>
+            
+            <div class="cert-item">
+                <span class="label">Von</span>
+                <span class="value">{{ cert.Von }}</span>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="cert-footer">
+            <div class="footer-info">
+                <span class="footer-demo">HSLU Demo ({{ current_date }})</span>
+                {% if not show_details %}
+                <span class="footer-details" onclick="togglePasswordForm()">Alle Details anzeigen</span>
+                {% endif %}
+            </div>
+            
+            {% if not show_details %}
+            <div id="passwordForm" class="password-form">
+                <form method="POST" action="{{ url_for('cert_details', cert_id=cert_id, access_token=cert.Acsesstoken) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                    <div class="form-group">
+                        <label for="password">Passwort</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn">Details anzeigen</button>
+                </form>
+                
+                {% if error %}
+                <div class="error">{{ error }}</div>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        function togglePasswordForm() {
+            const form = document.getElementById('passwordForm');
+            form.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>

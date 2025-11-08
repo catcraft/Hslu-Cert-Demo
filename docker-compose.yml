@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: certmanager_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: certmanager_root_2024
+      MYSQL_DATABASE: certmanager
+      MYSQL_USER: certmanager_user
+      MYSQL_PASSWORD: certmanager_pass_2024
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - proxymanager_proxy-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  certmanager:
+    build: .
+    container_name: certmanager
+    restart: unless-stopped
+    environment:
+      - WEBSITE_URL=https://hslu.ligschwil.ddns.net/
+      - DOCKER_CONTAINER=true
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_NAME=certmanager
+      - DB_USER=certmanager_user
+      - DB_PASSWORD=certmanager_pass_2024
+    volumes:
+      - ./data:/app/data
+    networks:
+      - proxymanager_proxy-net
+    ports:
+      - "5000:5000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  proxymanager_proxy-net:
+    external: true

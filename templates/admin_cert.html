@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zertifikat bearbeiten - HSLU Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <img src="/static/logo.png" alt="HSLU Logo" class="logo">
+                <h1>Zertifikat bearbeiten</h1>
+            </div>
+            <div>
+                <a href="{{ url_for('admin_certs') }}" class="btn">Zurück zur Liste</a>
+                <a href="{{ url_for('admin_logout') }}" class="btn">Logout</a>
+            </div>
+        </div>
+
+        <div class="cert-details">
+            <h2>Zertifikat ID: {{ cert_id }}</h2>
+            
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+            
+            <form method="POST" class="cert-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                
+                <div class="form-section">
+                    <h3>Persönliche Daten</h3>
+                    
+                    <div class="form-group">
+                        <label for="name">Name des Zertifikatsinhabers:</label>
+                        <input type="text" id="name" name="name" value="{{ cert.Name }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="geburtsdatum">Geburtsdatum:</label>
+                        <input type="date" id="geburtsdatum" name="geburtsdatum" value="{{ cert.Geburtsdatum }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="von">Von (Geburtsort):</label>
+                        <input type="text" id="von" name="von" value="{{ cert.Von }}" required>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3>Abschluss Details</h3>
+                    
+                    <div class="form-group">
+                        <label for="abschluss">Abschluss:</label>
+                        <input type="text" id="abschluss" name="abschluss" value="{{ cert.Abschluss }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="type">Typ:</label>
+                        <select id="type" name="type" required>
+                            <option value="CAS" {% if cert.Type == 'CAS' %}selected{% endif %}>CAS</option>
+                            <option value="DAS" {% if cert.Type == 'DAS' %}selected{% endif %}>DAS</option>
+                            <option value="MAS" {% if cert.Type == 'MAS' %}selected{% endif %}>MAS</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bereich">Bereich:</label>
+                        <select id="bereich" name="bereich" required>
+                            {% for department in departments %}
+                            <option value="{{ department }}" {% if cert.Bereich == department %}selected{% endif %}>{{ department }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="abschlussdatum">Abschlussdatum:</label>
+                        <input type="date" id="abschlussdatum" name="abschlussdatum" value="{{ cert.Abschlussdatum }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="status">Status:</label>
+                        <select id="status" name="status" required>
+                            <option value="valid" {% if cert.Status == 'valid' %}selected{% endif %}>Gültig</option>
+                            <option value="expired" {% if cert.Status == 'expired' %}selected{% endif %}>Abgelaufen</option>
+                            <option value="revoked" {% if cert.Status == 'revoked' %}selected{% endif %}>Widerrufen</option>
+                            <option value="In Progress" {% if cert.Status == 'In Progress' %}selected{% endif %}>In Bearbeitung</option>
+                            <option value="hold" {% if cert.Status == 'hold' %}selected{% endif %}>In Wartestellung</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3>System Informationen (nur lesbar)</h3>
+                    
+                    <div class="info-group">
+                        <label>Access Token:</label>
+                        <span class="token">{{ cert.Acsesstoken }}</span>
+                    </div>
+                    
+                    <div class="info-group">
+                        <label>Zertifikat URL:</label>
+                        <span class="url">
+                            <a href="{{ url_for('view_cert', cert_id=cert_id, access_token=cert.Acsesstoken) }}" target="_blank">
+                                {{ website_url }}cert/{{ cert_id }}/{{ cert.Acsesstoken }}
+                            </a>
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Änderungen speichern</button>
+                    <a href="{{ url_for('admin_cert_preview', cert_id=cert_id) }}" class="btn" target="_blank">Vorschau anzeigen</a>
+                    <a href="{{ url_for('admin_cert_qr', cert_id=cert_id) }}" class="btn" target="_blank">QR-Code anzeigen</a>
+                </div>
+            </form>
+            
+            <div class="danger-zone">
+                <h3>Danger zone</h3>
+                <form method="POST" action="{{ url_for('admin_cert_delete', cert_id=cert_id) }}" style="display: inline;" onsubmit="return confirm('Sind Sie sicher, dass Sie dieses Zertifikat löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.')">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                    <button type="submit" class="btn btn-danger">Zertifikat löschen</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .cert-details {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .cert-form {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .form-section {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        .form-section h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+        
+        .info-group {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .info-group:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        .info-group label {
+            font-weight: bold;
+            min-width: 150px;
+            color: #333;
+        }
+        
+        .info-group span {
+            flex: 1;
+            color: #666;
+        }
+        
+        .token, .url {
+            font-family: monospace;
+            font-size: 0.9em;
+            background: #f8f9fa;
+            padding: 5px;
+            border-radius: 4px;
+            word-break: break-all;
+        }
+        
+        .form-actions {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .form-actions .btn {
+            margin: 0 10px;
+        }
+        
+        .btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #004085;
+        }
+        
+        .danger-zone {
+            background: #fff5f5;
+            border: 1px solid #f5c6c7;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .danger-zone h3 {
+            color: #dc3545;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        
+        .btn-danger {
+            background-color: #dc3545;
+            border-color: #dc3545;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c82333;
+            border-color: #bd2130;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 4px;
+            border: 1px solid #f5c6c7;
+            margin-bottom: 20px;
+        }
+        
+        .header div {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</body>
+</html>

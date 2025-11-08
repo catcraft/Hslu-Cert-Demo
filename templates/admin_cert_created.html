@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zertifikat erstellt - HSLU Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="success">
+            <h2>✓ Zertifikat erfolgreich erstellt!</h2>
+        </div>
+        
+        <div class="info-box">
+            <h3>Zertifikat Informationen</h3>
+            
+            <div class="info-row">
+                <span class="info-label">Zertifikat ID:</span>
+                <span class="info-value">{{ cert_id }}</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Access Token:</span>
+                <span class="info-value">{{ access_token }}</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Passwort:</span>
+                <span class="info-value"><strong>{{ password }}</strong></span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">Öffentliche URL:</span>
+                <span class="info-value">{{ website_url }}cert/{{ cert_id }}/{{ access_token }}</span>
+            </div>
+        </div>
+        
+        <div class="warning">
+            <strong>Wichtig:</strong> Notieren Sie sich das Passwort <strong>{{ password }}</strong>. 
+            Es wird benötigt, um die vollständigen Zertifikatdetails anzuzeigen und kann nicht 
+            wiederhergestellt werden.
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <a href="{{ url_for('admin_certs') }}" class="btn">Zurück zur Übersicht</a>
+            <a href="{{ url_for('admin_cert_qr', cert_id=cert_id) }}" class="btn" target="_blank">QR Code generieren</a>
+        </div>
+    </div>
+</body>
+</html>
