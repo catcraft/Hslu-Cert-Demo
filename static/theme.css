@@ -321,6 +321,57 @@ body.login-page {
     font-size: 28px;
 }
 
+/* Credits Page */
+.credits-content {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.credits-content h1 {
+    color: var(--primary-blue);
+    margin-bottom: 16px;
+}
+
+.credits-content .links {
+    margin: 32px 0;
+}
+
+.credits-content .links p {
+    margin: 12px 0;
+}
+
+.disclaimer {
+    background-color: var(--primary-grey);
+    padding: 24px;
+    border-radius: 8px;
+    margin-top: 32px;
+    border-left: 4px solid var(--primary-yellow);
+}
+
+.disclaimer h3 {
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+/* Page Footer */
+.page-footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.page-footer a {
+    color: var(--primary-blue);
+    text-decoration: none;
+}
+
+.page-footer a:hover {
+    text-decoration: underline;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .container {

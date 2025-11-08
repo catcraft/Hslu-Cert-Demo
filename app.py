@@ -114,6 +114,11 @@ def get_cert_url(cert_id, access_token):
     """Generate the full URL for a certificate"""
     return cert_service.get_certificate_url(cert_id, access_token)
 
+# Misc routes
+@app.route('/credits')
+def credits():
+    return render_template('credits.html')
+
 # Certificate routes
 @app.route('/cert/<cert_id>/<access_token>')
 def view_cert(cert_id, access_token):
